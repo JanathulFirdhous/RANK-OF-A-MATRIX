@@ -11,42 +11,18 @@ To write a python program to find the rank of a matrix
 ### Step 4: Print the rank of the matrix. 
 ## Program:
 ```
-a = [[3.0, 2.0, 5.0],
-     [1.0, 1.0, 2.0],
-     [3.0, 3.0, 6.0]]
-
-rows = len(a)
-cols = len(a[0])
-rank = 0
-
-for col in range(cols):
-    pivot = -1
-
-    for i in range(rank, rows):
-        if abs(a[i][col]) > 1e-9:
-            pivot = i
-            break
-
-    if pivot == -1:
-        continue
-
-    a[rank], a[pivot] = a[pivot], a[rank]
-
-    for i in range(rank + 1, rows):
-        factor = a[i][col] / a[rank][col]
-
-        for j in range(col, cols):
-            a[i][j] -= factor * a[rank][j]
-
-    rank += 1
-
-    if rank == rows:
-        break
-
-print(rank
+#Program to find the rank of a matrix.
+#Developed by: Janathul Firdhous A
+#RegisterNumber:212224040129
+import os
+os.environ["OPENBLAS_NUM_THREADS"]="1"
+import numpy as np
+a=np.array([[1,2,3],[3,6,9]])
+solution=np.linalg.matrix_rank(a)
+print(solution)
 ```
 ## Output:
-<img width="411" height="370" alt="image" src="https://github.com/user-attachments/assets/bf53c4fa-a12a-41f5-a214-325c9a104b93" />
+<img width="383" height="458" alt="image" src="https://github.com/user-attachments/assets/4b73339a-ac27-4dfc-b691-d2b0c43f1bbc" />
 
 ## Result:
 Thus the rank for the given matrix is successfully solved by  using a python program.
